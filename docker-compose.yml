@@ -1,0 +1,20 @@
+services:
+  gym-notes:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gym-notes
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:11080:8080"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 64M
