@@ -101,7 +101,7 @@ export const SEED_EXERCISES: Exercise[] = [
     techniqueCue:
       'Кистевые бинты, гриф на основании ладони без залома кисти; перед началом 2 подхода внешней ротации плеча.',
     nextWorkoutNote:
-      '16 дек — 82.5 кг 3×3 чисто без помощи страхующего (отдых 4–5 мин); 23 дек — 85 кг 3×2; 30 дек — проходка 90 кг × 1–2.'
+      '16 дек: 82.5 кг — 3×3 (отдых 4–5 мин, страхующий не касается грифа, только на подхвате).\n23 дек: 85 кг — 3×2 (или 85×2, 85×2, 87.5×1 — без отказа, сохранить свежую ЦНС).\n30 дек (проходка): разминка → 85×1 → 90 кг на макс чистых (минимум 90×1, если бодро — сразу 2-й).'
   },
   {
     id: 'ex_wed_incline_smith',
@@ -174,8 +174,8 @@ export const SEED_EXERCISES: Exercise[] = [
     order: 2,
     loadType: 'standard',
     restHint: '1.5 мин',
-    techniqueCue: 'Нейтральный хват, строго без раскачки корпусом.',
-    nextWorkoutNote: 'Снизить вес на 1 шаг и делать строго без раскачки.'
+    techniqueCue: 'Нейтральный хват, строго без раскачки корпусом и передней дельтой (работать брахиалисом; можно прижать спину к стене).',
+    nextWorkoutNote: 'Снизить вес на 1 шаг (10 кг на руку / 20 кг в сумме) и строго без раскачки — прижать спину к стене или заменить на молотки с канатом в нижнем блоке.'
   },
   {
     id: 'ex_thu_oh_tri',
@@ -220,7 +220,7 @@ export const SEED_EXERCISES: Exercise[] = [
     techniqueCue:
       'Подкладка под пятки / штангетки + разворот носков (для голени); без отбива внизу; перед началом 2 лёгких подхода сгибаний ног (для колена); 6 повторов берегут запястья.',
     nextWorkoutNote:
-      'Короткая разминка + 3 рабочих 95 кг × 6 (если RIR 3+, 2–3-й подходы 100 кг × 6), без отбива внизу.'
+      '19 дек: 2 лёгких сгибания ног + разминка (гриф → 60×5 → 80×3) → 3 рабочих 95 кг × 6.\nЕсли 1-й легко (RIR 3+), 2-й и 3-й можно 100 кг × 6 — строго при идеальной технике, оценить поясницу, запястья и левое колено.'
   },
   {
     id: 'ex_sat_calves_lp',
@@ -547,6 +547,48 @@ export function ensureSeeded(): Promise<void> {
             const settings = await db.settings.get('singleton');
             if (!settings) {
               await db.settings.put(DEFAULT_SETTINGS);
+            }
+
+            // Non-destructive sync: update notes on existing installs only if still matching old seed text
+            const legacyNotePatches: Record<
+              string,
+              { oldNote: string; newNote: string; oldCue?: string; newCue?: string }
+            > = {
+              ex_wed_bench: {
+                oldNote:
+                  '16 дек — 82.5 кг 3×3 чисто без помощи страхующего (отдых 4–5 мин); 23 дек — 85 кг 3×2; 30 дек — проходка 90 кг × 1–2.',
+                newNote:
+                  '16 дек: 82.5 кг — 3×3 (отдых 4–5 мин, страхующий не касается грифа, только на подхвате).\n23 дек: 85 кг — 3×2 (или 85×2, 85×2, 87.5×1 — без отказа, сохранить свежую ЦНС).\n30 дек (проходка): разминка → 85×1 → 90 кг на макс чистых (минимум 90×1, если бодро — сразу 2-й).'
+              },
+              ex_thu_drag_hammer: {
+                oldNote: 'Снизить вес на 1 шаг и делать строго без раскачки.',
+                newNote:
+                  'Снизить вес на 1 шаг (10 кг на руку / 20 кг в сумме) и строго без раскачки — прижать спину к стене или заменить на молотки с канатом в нижнем блоке.',
+                oldCue: 'Нейтральный хват, строго без раскачки корпусом.',
+                newCue:
+                  'Нейтральный хват, строго без раскачки корпусом и передней дельтой (работать брахиалисом; можно прижать спину к стене).'
+              },
+              ex_sat_squat: {
+                oldNote:
+                  'Короткая разминка + 3 рабочих 95 кг × 6 (если RIR 3+, 2–3-й подходы 100 кг × 6), без отбива внизу.',
+                newNote:
+                  '19 дек: 2 лёгких сгибания ног + разминка (гриф → 60×5 → 80×3) → 3 рабочих 95 кг × 6.\nЕсли 1-й легко (RIR 3+), 2-й и 3-й можно 100 кг × 6 — строго при идеальной технике, оценить поясницу, запястья и левое колено.'
+              }
+            };
+
+            for (const [exId, patch] of Object.entries(legacyNotePatches)) {
+              const existing = await db.exercises.get(exId);
+              if (!existing) continue;
+              const updates: Partial<Exercise> = {};
+              if (existing.nextWorkoutNote === patch.oldNote) {
+                updates.nextWorkoutNote = patch.newNote;
+              }
+              if (patch.oldCue && patch.newCue && existing.techniqueCue === patch.oldCue) {
+                updates.techniqueCue = patch.newCue;
+              }
+              if (Object.keys(updates).length > 0) {
+                await db.exercises.update(exId, updates);
+              }
             }
             return;
           }

@@ -554,7 +554,7 @@ export function WorkoutPage({ onNotify }: WorkoutPageProps) {
                         ) : (
                           <div className="flex items-start gap-2">
                             <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
-                            <p className="text-[14px] font-medium leading-snug text-amber-100">
+                            <p className="whitespace-pre-line text-[14px] font-medium leading-snug text-amber-100">
                               {ex.nextWorkoutNote || (
                                 <span className="text-xs font-normal text-amber-200/45">
                                   Нет заметки
@@ -736,7 +736,7 @@ export function WorkoutPage({ onNotify }: WorkoutPageProps) {
                     {ex.nextWorkoutNote && (
                       <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-amber-500/20 bg-amber-500/[0.06] px-2.5 py-1.5 text-xs text-amber-200/90">
                         <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-amber-400" />
-                        <span>{ex.nextWorkoutNote}</span>
+                        <span className="whitespace-pre-line">{ex.nextWorkoutNote}</span>
                       </div>
                     )}
 
