@@ -15,7 +15,7 @@ export function Toast({ toast }: { toast: ToastState | null }) {
         className={`flex max-w-md items-center gap-2 rounded-2xl border px-4 py-2.5 text-sm font-medium shadow-xl backdrop-blur-md ${
           isError
             ? 'border-rose-500/40 bg-rose-950/90 text-rose-100'
-            : 'border-emerald-500/35 bg-[#111824]/95 text-emerald-200'
+            : 'border-emerald-500/35 bg-[#161618]/95 text-emerald-200'
         }`}
       >
         {isError ? (

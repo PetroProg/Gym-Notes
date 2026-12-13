@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0B0D11"/>
-  <rect x="24" y="24" width="464" height="464" rx="92" fill="#131720" stroke="#232938" stroke-width="6"/>
+  <rect width="512" height="512" rx="112" fill="#0C0C0E"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="#161618" stroke="#26262A" stroke-width="6"/>
   <!-- Dumbbell bar -->
-  <rect x="148" y="236" width="216" height="40" rx="12" fill="#38BDF8"/>
+  <rect x="148" y="236" width="216" height="40" rx="12" fill="#10B981"/>
   <!-- Left plates -->
-  <rect x="108" y="156" width="46" height="200" rx="16" fill="#F8FAFC"/>
-  <rect x="64" y="190" width="36" height="132" rx="14" fill="#94A3B8"/>
+  <rect x="108" y="156" width="46" height="200" rx="16" fill="#F4F4F5"/>
+  <rect x="64" y="190" width="36" height="132" rx="14" fill="#A1A1AA"/>
   <!-- Right plates -->
-  <rect x="358" y="156" width="46" height="200" rx="16" fill="#F8FAFC"/>
-  <rect x="412" y="190" width="36" height="132" rx="14" fill="#94A3B8"/>
+  <rect x="358" y="156" width="46" height="200" rx="16" fill="#F4F4F5"/>
+  <rect x="412" y="190" width="36" height="132" rx="14" fill="#A1A1AA"/>
   <!-- Next-workout note badge -->
   <circle cx="384" cy="128" r="46" fill="#F59E0B"/>
-  <path d="M366 128l12 12 24-26" fill="none" stroke="#0B0D11" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M366 128l12 12 24-26" fill="none" stroke="#0C0C0E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

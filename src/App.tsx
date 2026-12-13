@@ -19,7 +19,7 @@ export function App() {
       .then(() => setReady(true))
       .catch((err: unknown) => {
         setInitError(
-          err instanceof Error ? err.message : 'Ошибка инициализации локальной базы IndexedDB.'
+          err instanceof Error ? err.message : 'Ошибка инициализации базы.'
         );
       });
   }, []);
@@ -31,12 +31,12 @@ export function App() {
     }
     toastTimerRef.current = window.setTimeout(() => {
       setToast(null);
-    }, 2800);
+    }, 2600);
   }, []);
 
   if (initError) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0B0D11] p-6 text-center text-sm text-rose-300">
+      <div className="flex min-h-screen items-center justify-center bg-[#0C0C0E] p-6 text-center text-sm text-rose-300">
         {initError}
       </div>
     );
@@ -44,15 +44,15 @@ export function App() {
 
   if (!ready) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-2 bg-[#0B0D11] text-slate-400">
-        <div className="h-7 w-7 animate-spin rounded-full border-2 border-slate-700 border-t-sky-400" />
-        <span className="text-xs">Открываем локальную базу...</span>
+      <div className="flex min-h-screen flex-col items-center justify-center gap-2 bg-[#0C0C0E] text-zinc-400">
+        <div className="h-7 w-7 animate-spin rounded-full border-2 border-zinc-800 border-t-emerald-400" />
+        <span className="text-xs">Загрузка...</span>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0D11] text-[#F1F5F9] safe-top">
+    <div className="min-h-screen bg-[#0C0C0E] text-[#F4F4F5] safe-top">
       <Toast toast={toast} />
 
       <main>

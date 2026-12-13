@@ -18,7 +18,7 @@ export function BottomNav({ activeTab, onChange }: BottomNavProps) {
   return (
     <nav
       aria-label="Основная навигация"
-      className="fixed bottom-0 inset-x-0 z-40 border-t border-[#1F2736] bg-[#0B0D11]/95 backdrop-blur-md safe-bottom"
+      className="fixed bottom-0 inset-x-0 z-40 border-t border-[#26262A] bg-[#0C0C0E]/95 backdrop-blur-md safe-bottom"
     >
       <div className="mx-auto flex max-w-lg items-center justify-around px-2 pt-1.5">
         {TABS.map((tab) => {
@@ -31,8 +31,8 @@ export function BottomNav({ activeTab, onChange }: BottomNavProps) {
               onClick={() => onChange(tab.id)}
               className={`flex min-h-[48px] min-w-[68px] flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[11px] font-medium transition-colors ${
                 active
-                  ? 'text-sky-400'
-                  : 'text-slate-400 hover:text-slate-200 active:text-slate-100'
+                  ? 'text-emerald-400'
+                  : 'text-zinc-500 hover:text-zinc-300 active:text-zinc-100'
               }`}
             >
               <Icon
